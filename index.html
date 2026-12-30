@@ -67,6 +67,7 @@
       min-height: 100vh;
       min-height: 100dvh;
       padding-bottom: calc(104px + env(safe-area-inset-bottom));
+      overflow-x: hidden;
     }
 
     .app-view.is-active {
@@ -275,6 +276,7 @@
       height: 10px;
       border-radius: 3px;
       flex-shrink: 0;
+      box-shadow: inset 0 0 0 1px rgba(47, 49, 48, 0.1);
     }
 
     .legend-hint {
@@ -423,6 +425,10 @@
       width: 100%;
     }
 
+    .slot-bar.is-filled {
+      box-shadow: inset 0 0 0 1px rgba(47, 49, 48, 0.08);
+    }
+
     /* 一括区分設定モードの枠ボタン */
     .batch-slots {
       display: flex;
@@ -433,7 +439,7 @@
     .batch-slot-btn {
       width: 100%;
       height: 20px;
-      border: 1px solid rgba(47, 49, 48, 0.08);
+      border: 1px solid rgba(47, 49, 48, 0.1);
       border-radius: 5px;
       background-color: var(--empty-bar);
       color: var(--text-sub);
@@ -446,8 +452,7 @@
       line-height: 1;
     }
 
-    .batch-slot-btn.has-color {
-      color: #FFFFFF;
+    .batch-slot-btn.is-light-text {
       text-shadow: 0 1px 1px rgba(47, 49, 48, 0.25);
     }
 
@@ -533,7 +538,46 @@
       background-color: var(--surface-muted);
     }
 
-    /* 日別詳細ビュー（画面全体切り替え） */
+    /* 日別詳細ビュー（画面全体切り替え & 左右スライドアニメーション） */
+    .day-content-track {
+      transform: translate3d(0, 0, 0);
+      will-change: transform, opacity;
+    }
+
+    .day-content-track.is-snapping {
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .day-content-track.slide-in-right {
+      animation: slideInFromRight 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .day-content-track.slide-in-left {
+      animation: slideInFromLeft 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes slideInFromRight {
+      0% {
+        opacity: 0.2;
+        transform: translate3d(42%, 0, 0);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    @keyframes slideInFromLeft {
+      0% {
+        opacity: 0.2;
+        transform: translate3d(-42%, 0, 0);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
     .day-nav-bar {
       display: flex;
       align-items: center;
@@ -607,6 +651,7 @@
       height: 9px;
       border-radius: 50%;
       flex-shrink: 0;
+      box-shadow: inset 0 0 0 1px rgba(47, 49, 48, 0.12);
     }
 
     .dish-list {
@@ -820,6 +865,71 @@
       background-color: var(--surface);
     }
 
+    /* カラーピッカー行 */
+    .color-picker-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .color-input {
+      width: 58px;
+      height: 44px;
+      padding: 3px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background-color: var(--surface-soft);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .color-input::-webkit-color-swatch-wrapper {
+      padding: 0;
+    }
+
+    .color-input::-webkit-color-swatch {
+      border: none;
+      border-radius: 5px;
+    }
+
+    .color-code-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      color: var(--text-sub);
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 6px 10px;
+    }
+
+    .cat-preview-card {
+      border: 1px solid var(--border);
+      background-color: var(--surface-soft);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cat-preview-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .cat-preview-bar {
+      width: 72px;
+      height: 9px;
+      border-radius: 4px;
+      box-shadow: inset 0 0 0 1px rgba(47, 49, 48, 0.08);
+      flex-shrink: 0;
+    }
+
     .slot-picker {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -875,7 +985,7 @@
       line-height: 1.4;
     }
 
-    /* 履歴チップ（タップ入力＋×で履歴からのみ削除） */
+    /* 履歴チップ */
     .history-wrap {
       margin-top: 9px;
     }
@@ -993,11 +1103,23 @@
       margin-bottom: 12px;
     }
 
+    .settings-heading-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
     .settings-heading {
       margin: 0 0 8px;
       font-size: 13px;
       font-weight: 700;
       color: var(--text);
+    }
+
+    .settings-heading-row .settings-heading {
+      margin-bottom: 0;
     }
 
     .settings-note {
@@ -1011,6 +1133,78 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
+    }
+
+    .settings-manage-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .settings-cat-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background-color: var(--surface);
+      font-size: 13px;
+    }
+
+    .settings-cat-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      word-break: break-word;
+    }
+
+    .settings-cat-swatch {
+      width: 16px;
+      height: 16px;
+      border-radius: 5px;
+      flex-shrink: 0;
+      box-shadow: inset 0 0 0 1px rgba(47, 49, 48, 0.12);
+    }
+
+    .settings-cat-name {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .settings-cat-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .mini-edit-btn {
+      border: 1px solid var(--border);
+      background-color: var(--surface-soft);
+      color: var(--text);
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .mini-edit-btn:active {
+      background-color: var(--surface-muted);
+    }
+
+    .mini-del-btn {
+      border: 1px solid #E3CFCB;
+      background-color: #FAF6F5;
+      color: var(--danger);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      flex-shrink: 0;
     }
 
     .settings-history-list {
@@ -1040,17 +1234,6 @@
       gap: 6px;
       min-width: 0;
       word-break: break-word;
-    }
-
-    .mini-del-btn {
-      border: 1px solid #E3CFCB;
-      background-color: #FAF6F5;
-      color: var(--danger);
-      border-radius: 6px;
-      padding: 4px 8px;
-      font-size: 11px;
-      font-weight: 600;
-      flex-shrink: 0;
     }
 
     .settings-meta {
@@ -1121,7 +1304,7 @@
     <header class="top-header">
       <div class="header-left">
         <h1 class="app-title">食事カレンダー</h1>
-        <span class="version-badge">V1</span>
+        <span class="version-badge">V2</span>
       </div>
       <div class="header-actions">
         <button type="button" class="icon-btn" id="reloadBtn" aria-label="最新状態に更新" title="最新状態に更新">
@@ -1202,13 +1385,15 @@
     </header>
 
     <main class="main-container">
-      <div class="day-nav-bar">
-        <button type="button" class="nav-arrow-btn" id="dayPrevBtn" aria-label="前の日">‹</button>
-        <h2 class="day-date-title" id="dayTitle"></h2>
-        <button type="button" class="nav-arrow-btn" id="dayNextBtn" aria-label="次の日">›</button>
+      <div class="day-content-track" id="dayContentTrack">
+        <div class="day-nav-bar">
+          <button type="button" class="nav-arrow-btn" id="dayPrevBtn" aria-label="前の日">‹</button>
+          <h2 class="day-date-title" id="dayTitle"></h2>
+          <button type="button" class="nav-arrow-btn" id="dayNextBtn" aria-label="次の日">›</button>
+        </div>
+        <p class="day-swipe-hint">左右スワイプまたは矢印ボタンで1日ずつ移動できます</p>
+        <div class="slot-section-list" id="dayMealCards"></div>
       </div>
-      <p class="day-swipe-hint">左右スワイプまたは矢印ボタンで1日ずつ移動できます</p>
-      <div class="slot-section-list" id="dayMealCards"></div>
     </main>
   </div>
 
@@ -1299,9 +1484,12 @@
       </div>
 
       <div class="settings-section">
-        <h3 class="settings-heading">登録されている食事区分</h3>
-        <div class="legend-list" id="settingsCategoryList"></div>
-        <p class="settings-note" style="margin-top: 8px; margin-bottom: 0;">※区分の追加・編集・削除・色変更は今後のアップデートでここに追加します。</p>
+        <div class="settings-heading-row">
+          <h3 class="settings-heading" id="settingsCategoryHeading">食事区分の管理</h3>
+        </div>
+        <p class="settings-note">追加・名前変更・カラーピッカーでの色変更・削除ができます。削除した区分が付いていた枠は「未設定」に戻ります。</p>
+        <div class="settings-manage-list" id="settingsCategoryManageList"></div>
+        <button type="button" class="secondary-btn" id="addCategoryBtn">＋ 区分を追加</button>
       </div>
 
       <div class="settings-section">
@@ -1324,6 +1512,44 @@
         <h3 class="settings-heading">アプリ情報</h3>
         <p class="settings-meta" id="settingsMeta"></p>
       </div>
+    </div>
+  </div>
+
+  <!-- 区分追加・編集モーダル -->
+  <div class="sheet-overlay" id="catEditSheetOverlay" aria-hidden="true">
+    <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="catEditSheetTitle">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h2 class="sheet-title" id="catEditSheetTitle">区分を追加</h2>
+        <button type="button" class="sheet-close-btn" id="catEditCloseBtn" aria-label="閉じる">×</button>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="catEditNameInput">区分名</label>
+        <input type="text" class="text-input" id="catEditNameInput" placeholder="例：コンビニ、実家など" autocomplete="off">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="catEditColorInput">色（カラーピッカー）</label>
+        <div class="color-picker-row">
+          <input type="color" class="color-input" id="catEditColorInput" value="#8D9A9E">
+          <span class="color-code-badge" id="catEditColorCode">#8D9A9E</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <span class="form-label">見え方プレビュー</span>
+        <div class="cat-preview-card">
+          <span class="cat-preview-pill">
+            <span class="cat-dot" id="catPreviewDot" style="background-color:#8D9A9E;"></span>
+            <span id="catPreviewName">区分名</span>
+          </span>
+          <span class="cat-preview-bar" id="catPreviewBar" style="background-color:#8D9A9E;"></span>
+        </div>
+      </div>
+
+      <button type="button" class="primary-btn" id="catEditSaveBtn">追加する</button>
+      <button type="button" class="danger-btn" id="catEditDeleteBtn" style="display: none;">この区分を削除する</button>
     </div>
   </div>
 
@@ -1362,9 +1588,9 @@
 
       // 状態
       let categories = [];
-      let slotCategories = {}; // { "YYYY-MM-DD__breakfast": "cat_self" }
-      let dishes = [];         // [{ id, date, slot, name, createdAt, updatedAt }]
-      let historyItems = [];   // [{ key, name, lastCategoryId, lastUsedAt }]
+      let slotCategories = {};
+      let dishes = [];
+      let historyItems = [];
 
       let currentView = 'calendar'; // 'calendar' | 'day'
       let viewYear = 2026;
@@ -1373,10 +1599,10 @@
 
       // 一括区分設定モード
       let isBatchMode = false;
-      let batchSelected = {}; // { "YYYY-MM-DD__slot": true }
+      let batchSelected = {};
 
       // 献立モーダル状態
-      let dishModalMode = 'add'; // 'add' | 'edit'
+      let dishModalMode = 'add';
       let editingDishId = null;
       let formLockDateSlot = false;
       let formSlot = 'lunch';
@@ -1388,7 +1614,12 @@
       let activeSlotCatDate = '';
       let activeSlotCatSlot = '';
 
+      // 区分編集モーダル状態
+      let catEditMode = 'add'; // 'add' | 'edit'
+      let editingCatId = null;
+
       let toastTimer = null;
+      let daySnapTimer = null;
 
       // 安全なストレージ操作
       function safeGetJSON(key, fallback) {
@@ -1424,6 +1655,26 @@
           .replace(/>/g, '&gt;')
           .replace(/"/g, '&quot;')
           .replace(/'/g, '&#39;');
+      }
+
+      function normalizeHex6(raw, fallback) {
+        const fb = fallback || '#8D9A9E';
+        if (typeof raw !== 'string') return fb;
+        const s = raw.trim();
+        if (/^#[0-9a-fA-F]{6}$/.test(s)) return s.toUpperCase();
+        if (/^#[0-9a-fA-F]{3}$/.test(s)) {
+          return ('#' + s[1] + s[1] + s[2] + s[2] + s[3] + s[3]).toUpperCase();
+        }
+        return fb;
+      }
+
+      function getReadableTextColor(hex) {
+        const h = normalizeHex6(hex, '#8D9A9E').slice(1);
+        const r = parseInt(h.slice(0, 2), 16);
+        const g = parseInt(h.slice(2, 4), 16);
+        const b = parseInt(h.slice(4, 6), 16);
+        const yiq = (r * 299 + g * 587 + b * 114) / 1000;
+        return yiq >= 165 ? '#2F3130' : '#FFFFFF';
       }
 
       // 日付ユーティリティ
@@ -1485,9 +1736,7 @@
         const name = typeof raw.name === 'string' && raw.name.trim() ? raw.name.trim() : '';
         if (!name) return null;
         const id = typeof raw.id === 'string' && raw.id.trim() ? raw.id.trim() : generateId('cat');
-        const color = typeof raw.color === 'string' && /^#[0-9a-fA-F]{3,8}$/.test(raw.color.trim())
-          ? raw.color.trim()
-          : '#9A9D98';
+        const color = normalizeHex6(raw.color, '#8D9A9E');
         const order = typeof raw.order === 'number' && isFinite(raw.order) ? raw.order : idx;
         return { id: id, name: name, color: color, order: order };
       }
@@ -1569,7 +1818,14 @@
           historyItems = [];
         }
 
-        safeSetJSON(STORAGE_KEYS.schema, '1');
+        safeSetJSON(STORAGE_KEYS.schema, '2');
+      }
+
+      function saveCategories() {
+        for (let i = 0; i < categories.length; i++) {
+          categories[i].order = i;
+        }
+        safeSetJSON(STORAGE_KEYS.categories, categories);
       }
 
       function saveSlotCategories() {
@@ -1589,7 +1845,7 @@
         for (let i = 0; i < categories.length; i++) {
           if (categories[i].id === id) return categories[i];
         }
-        return { id: id, name: '未分類', color: '#A8ABA6', isFallback: true };
+        return null;
       }
 
       function getCategoryNameIfExists(id) {
@@ -1598,19 +1854,17 @@
       }
 
       function hasCategoryId(id) {
-        for (let i = 0; i < categories.length; i++) {
-          if (categories[i].id === id) return true;
-        }
-        return false;
+        return getCategoryById(id) !== null;
       }
 
       function getSlotCategoryId(dateStr, slot) {
-        return slotCategories[makeSlotKey(dateStr, slot)] || '';
+        const id = slotCategories[makeSlotKey(dateStr, slot)] || '';
+        return hasCategoryId(id) ? id : '';
       }
 
       function setSlotCategoryId(dateStr, slot, catId) {
         const k = makeSlotKey(dateStr, slot);
-        if (catId) {
+        if (catId && hasCategoryId(catId)) {
           slotCategories[k] = catId;
         } else {
           delete slotCategories[k];
@@ -1650,7 +1904,7 @@
         historyItems.unshift({
           key: generateId('his'),
           name: trimmed,
-          lastCategoryId: categoryId || '',
+          lastCategoryId: categoryId && hasCategoryId(categoryId) ? categoryId : '',
           lastUsedAt: timestamp || Date.now()
         });
         if (historyItems.length > 300) {
@@ -1670,9 +1924,45 @@
         return true;
       }
 
+      // 区分削除（対象枠は未設定に戻す）
+      function deleteCategoryById(catId) {
+        const target = getCategoryById(catId);
+        if (!target) return false;
+
+        const affectedKeys = Object.keys(slotCategories).filter(function (k) {
+          return slotCategories[k] === catId;
+        });
+
+        const msg = affectedKeys.length > 0
+          ? '区分「' + target.name + '」を削除しますか？\nこの区分が設定されている ' + affectedKeys.length + '枠は「未設定」に戻ります。'
+          : '区分「' + target.name + '」を削除しますか？';
+
+        if (!window.confirm(msg)) return false;
+
+        categories = categories.filter(function (c) { return c.id !== catId; });
+        for (let i = 0; i < affectedKeys.length; i++) {
+          delete slotCategories[affectedKeys[i]];
+        }
+        for (let j = 0; j < historyItems.length; j++) {
+          if (historyItems[j].lastCategoryId === catId) {
+            historyItems[j].lastCategoryId = '';
+          }
+        }
+
+        saveCategories();
+        saveSlotCategories();
+        saveHistory();
+
+        renderCalendar();
+        if (currentView === 'day') renderDayView();
+        showToast('区分「' + target.name + '」を削除しました');
+        return true;
+      }
+
       // DOM参照
       const calendarViewEl = document.getElementById('calendarView');
       const dayViewEl = document.getElementById('dayView');
+      const dayContentTrackEl = document.getElementById('dayContentTrack');
       const fabAddBtn = document.getElementById('fabAdd');
 
       const monthTitleEl = document.getElementById('monthTitle');
@@ -1710,11 +2000,23 @@
       const slotCatButtonsEl = document.getElementById('slotCatButtons');
 
       const settingsSheetOverlay = document.getElementById('settingsSheetOverlay');
-      const settingsCategoryListEl = document.getElementById('settingsCategoryList');
+      const settingsCategoryHeadingEl = document.getElementById('settingsCategoryHeading');
+      const settingsCategoryManageListEl = document.getElementById('settingsCategoryManageList');
       const settingsHistoryCountEl = document.getElementById('settingsHistoryCount');
       const settingsHistoryListEl = document.getElementById('settingsHistoryList');
       const importJsonInput = document.getElementById('importJsonInput');
       const settingsMetaEl = document.getElementById('settingsMeta');
+
+      const catEditSheetOverlay = document.getElementById('catEditSheetOverlay');
+      const catEditSheetTitleEl = document.getElementById('catEditSheetTitle');
+      const catEditNameInput = document.getElementById('catEditNameInput');
+      const catEditColorInput = document.getElementById('catEditColorInput');
+      const catEditColorCodeEl = document.getElementById('catEditColorCode');
+      const catPreviewDotEl = document.getElementById('catPreviewDot');
+      const catPreviewNameEl = document.getElementById('catPreviewName');
+      const catPreviewBarEl = document.getElementById('catPreviewBar');
+      const catEditSaveBtn = document.getElementById('catEditSaveBtn');
+      const catEditDeleteBtn = document.getElementById('catEditDeleteBtn');
 
       const toastEl = document.getElementById('toast');
 
@@ -1731,7 +2033,8 @@
         return (
           dishSheetOverlay.classList.contains('is-open') ||
           slotCatSheetOverlay.classList.contains('is-open') ||
-          settingsSheetOverlay.classList.contains('is-open')
+          settingsSheetOverlay.classList.contains('is-open') ||
+          catEditSheetOverlay.classList.contains('is-open')
         );
       }
 
@@ -1750,12 +2053,35 @@
         slotCatSheetOverlay.setAttribute('aria-hidden', 'true');
         settingsSheetOverlay.classList.remove('is-open');
         settingsSheetOverlay.setAttribute('aria-hidden', 'true');
+        catEditSheetOverlay.classList.remove('is-open');
+        catEditSheetOverlay.setAttribute('aria-hidden', 'true');
         updateBodySheetLock();
+      }
+
+      function resetDayTrackStyle() {
+        if (daySnapTimer) {
+          clearTimeout(daySnapTimer);
+          daySnapTimer = null;
+        }
+        dayContentTrackEl.classList.remove('is-snapping');
+        dayContentTrackEl.style.transform = '';
+        dayContentTrackEl.style.opacity = '';
+      }
+
+      function triggerDaySlideAnimation(direction) {
+        resetDayTrackStyle();
+        dayContentTrackEl.classList.remove('slide-in-right', 'slide-in-left');
+        if (direction !== 'next' && direction !== 'prev') return;
+        // リフローを起こして連続タップ時も確実にアニメーションを再生する
+        void dayContentTrackEl.offsetWidth;
+        dayContentTrackEl.classList.add(direction === 'next' ? 'slide-in-right' : 'slide-in-left');
       }
 
       // 画面切り替え（一覧 <-> 日別）
       function switchToCalendarView() {
         currentView = 'calendar';
+        resetDayTrackStyle();
+        dayContentTrackEl.classList.remove('slide-in-right', 'slide-in-left');
         dayViewEl.classList.remove('is-active');
         calendarViewEl.classList.add('is-active');
         updateFabAndBatchBar();
@@ -1763,7 +2089,7 @@
         window.scrollTo(0, 0);
       }
 
-      function switchToDayView(dateStr) {
+      function switchToDayView(dateStr, slideDirection) {
         selectedDate = isValidDateKey(dateStr) ? dateStr : getTodayKey();
         const p = selectedDate.split('-').map(Number);
         viewYear = p[0];
@@ -1773,6 +2099,7 @@
         dayViewEl.classList.add('is-active');
         updateFabAndBatchBar();
         renderDayView();
+        triggerDaySlideAnimation(slideDirection || null);
         window.scrollTo(0, 0);
       }
 
@@ -1803,7 +2130,7 @@
       // 凡例・カレンダー描画
       function renderLegend() {
         if (categories.length === 0) {
-          legendListEl.innerHTML = '<span class="legend-item">区分が登録されていません</span>';
+          legendListEl.innerHTML = '<span class="legend-item">区分が登録されていません（設定から追加できます）</span>';
           return;
         }
         legendListEl.innerHTML = categories.map(function (cat) {
@@ -1838,7 +2165,10 @@
         renderLegend();
         renderBatchBar();
 
-        const hasAnyData = dishes.length > 0 || Object.keys(slotCategories).length > 0;
+        const hasValidSlotCat = Object.keys(slotCategories).some(function (k) {
+          return hasCategoryId(slotCategories[k]);
+        });
+        const hasAnyData = dishes.length > 0 || hasValidSlotCat;
         if (!hasAnyData && !isBatchMode) {
           emptyBannerEl.style.display = 'block';
           emptyBannerEl.textContent = 'まだ記録がありません。日付をタップして献立を追加するか、「区分設定」で朝・昼・夜の区分から入れてみましょう。';
@@ -1876,14 +2206,14 @@
             for (let s = 0; s < SLOTS.length; s++) {
               const slot = SLOTS[s];
               const sk = makeSlotKey(dateKey, slot);
-              const catId = slotCategories[sk] || '';
-              const cat = getCategoryById(catId);
+              const cat = getCategoryById(slotCategories[sk] || '');
               const isSel = !!batchSelected[sk];
               const btnClasses = ['batch-slot-btn'];
               let styleAttr = '';
               if (cat) {
-                btnClasses.push('has-color');
-                styleAttr = ' style="background-color:' + escapeHtml(cat.color) + ';"';
+                const txtColor = getReadableTextColor(cat.color);
+                if (txtColor === '#FFFFFF') btnClasses.push('is-light-text');
+                styleAttr = ' style="background-color:' + escapeHtml(cat.color) + ';color:' + txtColor + ';"';
               }
               if (isSel) btnClasses.push('is-selected');
               const labelText = isSel ? '✓' + SLOT_LABELS[slot] : SLOT_LABELS[slot];
@@ -1892,7 +2222,7 @@
                   labelText +
                 '</button>'
               );
-              if (!isOtherMonth && (catId || dishCountMap[sk])) monthSlotCount++;
+              if (!isOtherMonth && (cat || dishCountMap[sk])) monthSlotCount++;
               if (!isOtherMonth && dishCountMap[sk]) monthDishCount += dishCountMap[sk];
             }
 
@@ -1907,14 +2237,13 @@
             for (let s = 0; s < SLOTS.length; s++) {
               const slot = SLOTS[s];
               const sk = makeSlotKey(dateKey, slot);
-              const catId = slotCategories[sk] || '';
-              const cat = getCategoryById(catId);
+              const cat = getCategoryById(slotCategories[sk] || '');
               const hasDishes = !!dishCountMap[sk];
               if (cat) {
-                barsHtml += '<span class="slot-bar" style="background-color:' + escapeHtml(cat.color) + ';"></span>';
+                barsHtml += '<span class="slot-bar is-filled" style="background-color:' + escapeHtml(cat.color) + ';"></span>';
                 if (!isOtherMonth) monthSlotCount++;
               } else if (hasDishes) {
-                barsHtml += '<span class="slot-bar" style="background-color:var(--unset-dish-bar);"></span>';
+                barsHtml += '<span class="slot-bar is-filled" style="background-color:var(--unset-dish-bar);"></span>';
                 if (!isOtherMonth) monthSlotCount++;
               } else {
                 barsHtml += '<span class="slot-bar"></span>';
@@ -1942,8 +2271,7 @@
 
         for (let i = 0; i < SLOTS.length; i++) {
           const slot = SLOTS[i];
-          const catId = getSlotCategoryId(selectedDate, slot);
-          const cat = getCategoryById(catId);
+          const cat = getCategoryById(getSlotCategoryId(selectedDate, slot));
           const slotDishes = getDishesForSlot(selectedDate, slot);
 
           const catBtnHtml = cat
@@ -2059,619 +2387,5 @@
 
       function openDishModal(opts) {
         const options = opts || {};
-        categoryTouched = false;
-
-        if (options.mode === 'edit' && options.dishId) {
-          const target = getDishById(options.dishId);
-          if (!target) return;
-          dishModalMode = 'edit';
-          editingDishId = target.id;
-          formLockDateSlot = false;
-          dishSheetTitleEl.textContent = '献立を編集';
-          dishSaveBtn.textContent = '保存する';
-          dishDeleteBtn.style.display = 'block';
-          dishDateSlotSummaryEl.style.display = 'none';
-          dishDateSlotFieldsEl.style.display = 'block';
-          dishDateInput.value = target.date;
-          formSlot = target.slot;
-          dishMenuInput.value = target.name;
-          initialSlotCategoryId = getSlotCategoryId(target.date, target.slot);
-          formCategoryId = initialSlotCategoryId;
-        } else {
-          dishModalMode = 'add';
-          editingDishId = null;
-          formLockDateSlot = !!options.lockDateSlot;
-          dishSheetTitleEl.textContent = '献立を追加';
-          dishSaveBtn.textContent = '献立を追加';
-          dishDeleteBtn.style.display = 'none';
-
-          const targetDate = isValidDateKey(options.date) ? options.date : getTodayKey();
-          const targetSlot = SLOTS.indexOf(options.slot) !== -1 ? options.slot : guessSlotByHour();
-          dishDateInput.value = targetDate;
-          formSlot = targetSlot;
-          dishMenuInput.value = '';
-          initialSlotCategoryId = getSlotCategoryId(targetDate, targetSlot);
-          formCategoryId = initialSlotCategoryId;
-
-          if (formLockDateSlot) {
-            dishDateSlotSummaryEl.textContent = formatDisplayDate(targetDate) + ' ・ ' + SLOT_LABELS[targetSlot];
-            dishDateSlotSummaryEl.style.display = 'block';
-            dishDateSlotFieldsEl.style.display = 'none';
-          } else {
-            dishDateSlotSummaryEl.style.display = 'none';
-            dishDateSlotFieldsEl.style.display = 'block';
-          }
-        }
-
-        renderDishSlotPicker();
-        renderDishCategoryPicker();
-        renderDishHistory();
-
-        closeAllSheets();
-        dishSheetOverlay.classList.add('is-open');
-        dishSheetOverlay.setAttribute('aria-hidden', 'false');
-        updateBodySheetLock();
-      }
-
-      function saveDishFromModal() {
-        const dateVal = dishDateInput.value;
-        if (!isValidDateKey(dateVal)) {
-          showToast('日付を正しく選択してください');
-          return;
-        }
-        const nameVal = dishMenuInput.value.trim();
-        if (!nameVal) {
-          showToast('献立名を入力してください（区分のみは「区分設定」から変更できます）');
-          return;
-        }
-
-        const now = Date.now();
-        let savedCatId = getSlotCategoryId(dateVal, formSlot);
-
-        if (dishModalMode === 'edit' && editingDishId) {
-          const target = getDishById(editingDishId);
-          if (target) {
-            target.date = dateVal;
-            target.slot = formSlot;
-            target.name = nameVal;
-            target.updatedAt = now;
-            saveDishes();
-          }
-        } else {
-          dishes.push({
-            id: generateId('dish'),
-            date: dateVal,
-            slot: formSlot,
-            name: nameVal,
-            createdAt: now,
-            updatedAt: now
-          });
-          saveDishes();
-        }
-
-        if (categoryTouched) {
-          setSlotCategoryId(dateVal, formSlot, formCategoryId);
-          saveSlotCategories();
-          savedCatId = formCategoryId;
-        }
-
-        upsertHistory(nameVal, savedCatId, now);
-
-        closeAllSheets();
-        if (currentView === 'day') {
-          if (selectedDate !== dateVal) {
-            selectedDate = dateVal;
-          }
-          renderDayView();
-        } else {
-          const p = dateVal.split('-').map(Number);
-          viewYear = p[0];
-          viewMonth = p[1] - 1;
-          renderCalendar();
-        }
-        showToast(dishModalMode === 'edit' ? '保存しました' : '献立を追加しました');
-      }
-
-      function deleteEditingDish() {
-        if (!editingDishId) return;
-        const target = getDishById(editingDishId);
-        if (!target) return;
-        if (!window.confirm(formatDisplayDate(target.date) + ' ' + SLOT_LABELS[target.slot] + 'の「' + target.name + '」を削除しますか？')) {
-          return;
-        }
-        dishes = dishes.filter(function (d) { return d.id !== editingDishId; });
-        saveDishes();
-        closeAllSheets();
-        if (currentView === 'day') renderDayView();
-        renderCalendar();
-        showToast('削除しました');
-      }
-
-      // 日別画面の単体区分モーダル
-      function openSlotCatModal(dateStr, slot) {
-        activeSlotCatDate = dateStr;
-        activeSlotCatSlot = slot;
-        const currentCatId = getSlotCategoryId(dateStr, slot);
-        slotCatSheetTitleEl.textContent = formatDisplayDate(dateStr) + ' ' + SLOT_LABELS[slot] + 'の区分';
-
-        let html = '<button type="button" class="cat-option-btn' + (currentCatId === '' ? ' is-selected' : '') + '" data-cat-id=""><span>未設定に戻す</span></button>';
-        html += categories.map(function (cat) {
-          const cls = cat.id === currentCatId ? ' is-selected' : '';
-          return (
-            '<button type="button" class="cat-option-btn' + cls + '" data-cat-id="' + escapeHtml(cat.id) + '">' +
-              '<span class="cat-dot" style="background-color:' + escapeHtml(cat.color) + ';"></span>' +
-              '<span>' + escapeHtml(cat.name) + '</span>' +
-            '</button>'
-          );
-        }).join('');
-        slotCatButtonsEl.innerHTML = html;
-
-        closeAllSheets();
-        slotCatSheetOverlay.classList.add('is-open');
-        slotCatSheetOverlay.setAttribute('aria-hidden', 'false');
-        updateBodySheetLock();
-      }
-
-      // 設定モーダル描画
-      function renderSettingsContent() {
-        if (categories.length === 0) {
-          settingsCategoryListEl.innerHTML = '<span class="legend-item">区分がありません</span>';
-        } else {
-          settingsCategoryListEl.innerHTML = categories.map(function (cat) {
-            return (
-              '<div class="legend-item">' +
-                '<span class="legend-dot" style="background-color:' + escapeHtml(cat.color) + ';"></span>' +
-                '<span>' + escapeHtml(cat.name) + '</span>' +
-              '</div>'
-            );
-          }).join('');
-        }
-
-        settingsHistoryCountEl.textContent = '献立の履歴一覧（' + historyItems.length + '件）';
-        if (historyItems.length === 0) {
-          settingsHistoryListEl.innerHTML = '<div class="history-empty">まだ履歴がありません。</div>';
-        } else {
-          settingsHistoryListEl.innerHTML = historyItems.map(function (item) {
-            const cat = item.lastCategoryId ? getCategoryById(item.lastCategoryId) : null;
-            const dot = cat ? '<span class="cat-dot" style="background-color:' + escapeHtml(cat.color) + ';"></span>' : '';
-            return (
-              '<div class="settings-history-row">' +
-                '<div class="settings-history-info">' + dot + '<span>' + escapeHtml(item.name) + '</span></div>' +
-                '<button type="button" class="mini-del-btn" data-del-history-key="' + escapeHtml(item.key) + '">削除</button>' +
-              '</div>'
-            );
-          }).join('');
-        }
-
-        settingsMetaEl.innerHTML =
-          '区分の設定済み枠：' + Object.keys(slotCategories).length + '枠<br>' +
-          '献立の記録数：' + dishes.length + '品<br>' +
-          '履歴候補数：' + historyItems.length + '件<br>' +
-          '保存キー：<code>mealcal_</code>（端末内に自動保存）<br>' +
-          'バージョン：V1';
-      }
-
-      function openSettingsModal() {
-        renderSettingsContent();
-        closeAllSheets();
-        settingsSheetOverlay.classList.add('is-open');
-        settingsSheetOverlay.setAttribute('aria-hidden', 'false');
-        updateBodySheetLock();
-      }
-
-      // バックアップ書き出し
-      function exportBackupJSON() {
-        try {
-          const payload = {
-            app: 'meal-calendar',
-            prefix: 'mealcal_',
-            version: 1,
-            exportedAt: new Date().toISOString(),
-            categories: categories,
-            slotCategories: slotCategories,
-            dishes: dishes,
-            history: historyItems
-          };
-          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
-          const url = URL.createObjectURL(blob);
-          const link = document.createElement('a');
-          link.href = url;
-          link.download = 'meal-calendar-backup-' + getTodayKey() + '.json';
-          document.body.appendChild(link);
-          link.click();
-          document.body.removeChild(link);
-          setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
-          showToast('バックアップJSONを書き出しました');
-        } catch (err) {
-          console.warn('Export failed:', err);
-          showToast('書き出しに失敗しました');
-        }
-      }
-
-      // バックアップ復元（全部上書き・確認あり）
-      function importBackupJSON(file) {
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = function (ev) {
-          try {
-            const parsed = JSON.parse(String(ev.target.result || ''));
-            if (!parsed || typeof parsed !== 'object') throw new Error('Invalid JSON');
-
-            const hasKnownKey =
-              Array.isArray(parsed.categories) ||
-              (parsed.slotCategories && typeof parsed.slotCategories === 'object') ||
-              Array.isArray(parsed.dishes) ||
-              Array.isArray(parsed.history);
-
-            if (!hasKnownKey) {
-              showToast('このJSONファイルは復元形式に対応していません');
-              return;
-            }
-
-            const nextCats = Array.isArray(parsed.categories)
-              ? parsed.categories.map(function (c, i) { return normalizeCategory(c, i); }).filter(Boolean).sort(function (a, b) { return a.order - b.order; })
-              : categories.slice();
-            const nextSlotCats = normalizeSlotCategories(parsed.slotCategories || {});
-            const nextDishes = Array.isArray(parsed.dishes)
-              ? parsed.dishes.map(normalizeDish).filter(Boolean)
-              : [];
-            const nextHistory = Array.isArray(parsed.history)
-              ? parsed.history.map(normalizeHistoryItem).filter(Boolean).sort(function (a, b) { return b.lastUsedAt - a.lastUsedAt; })
-              : [];
-
-            const msg =
-              'バックアップデータを復元しますか？\n' +
-              '区分：' + nextCats.length + '種類\n' +
-              '区分の設定済み枠：' + Object.keys(nextSlotCats).length + '枠\n' +
-              '献立記録：' + nextDishes.length + '品\n' +
-              '履歴候補：' + nextHistory.length + '件\n\n' +
-              '※現在の端末内データはすべて上書きされます。';
-
-            if (!window.confirm(msg)) return;
-
-            categories = nextCats;
-            slotCategories = nextSlotCats;
-            dishes = nextDishes;
-            historyItems = nextHistory;
-
-            safeSetJSON(STORAGE_KEYS.categories, categories);
-            saveSlotCategories();
-            saveDishes();
-            saveHistory();
-
-            batchSelected = {};
-            closeAllSheets();
-            if (currentView === 'day') renderDayView();
-            renderCalendar();
-            showToast('データを復元しました');
-          } catch (err) {
-            console.warn('Import failed:', err);
-            showToast('JSONの読み込みに失敗しました');
-          } finally {
-            importJsonInput.value = '';
-          }
-        };
-        reader.onerror = function () {
-          importJsonInput.value = '';
-          showToast('ファイルの読み込みに失敗しました');
-        };
-        reader.readAsText(file, 'utf-8');
-      }
-
-      // Safari PWA向け強制更新（localStorageは保持）
-      function forceReloadApp() {
-        showToast('最新状態を読み込みます…');
-        const go = function () {
-          const base = window.location.href.split('?')[0].split('#')[0];
-          window.location.replace(base + '?r=' + Date.now());
-        };
-        if (window.caches && typeof window.caches.keys === 'function') {
-          window.caches.keys().then(function (keys) {
-            return Promise.all(keys.map(function (k) { return window.caches.delete(k); }));
-          }).catch(function () {
-            // キャッシュ削除に失敗しても更新を継続
-          }).finally(function () {
-            setTimeout(go, 150);
-          });
-        } else {
-          setTimeout(go, 150);
-        }
-      }
-
-      // イベント登録
-      function bindEvents() {
-        document.getElementById('reloadBtn').addEventListener('click', forceReloadApp);
-        document.getElementById('dayReloadBtn').addEventListener('click', forceReloadApp);
-        document.getElementById('settingsBtn').addEventListener('click', openSettingsModal);
-        document.getElementById('daySettingsBtn').addEventListener('click', openSettingsModal);
-
-        // 月移動・今日・一括設定モード切替
-        document.getElementById('prevMonthBtn').addEventListener('click', function () {
-          viewMonth--;
-          if (viewMonth < 0) {
-            viewMonth = 11;
-            viewYear--;
-          }
-          renderCalendar();
-        });
-
-        document.getElementById('nextMonthBtn').addEventListener('click', function () {
-          viewMonth++;
-          if (viewMonth > 11) {
-            viewMonth = 0;
-            viewYear++;
-          }
-          renderCalendar();
-        });
-
-        function jumpToday() {
-          const now = new Date();
-          viewYear = now.getFullYear();
-          viewMonth = now.getMonth();
-          renderCalendar();
-        }
-        document.getElementById('todayBtn').addEventListener('click', jumpToday);
-        monthTitleEl.addEventListener('click', jumpToday);
-
-        function toggleBatchMode(forceOff) {
-          isBatchMode = forceOff === true ? false : !isBatchMode;
-          if (!isBatchMode) {
-            batchSelected = {};
-          }
-          updateFabAndBatchBar();
-          renderCalendar();
-        }
-        batchModeBtn.addEventListener('click', function () { toggleBatchMode(); });
-        document.getElementById('batchDoneBtn').addEventListener('click', function () { toggleBatchMode(true); });
-        document.getElementById('batchClearSelBtn').addEventListener('click', function () {
-          batchSelected = {};
-          renderCalendar();
-        });
-
-        batchCatButtonsEl.addEventListener('click', function (ev) {
-          const btn = ev.target.closest('.batch-apply-btn');
-          if (!btn) return;
-          const keys = Object.keys(batchSelected);
-          if (keys.length === 0) {
-            showToast('先に朝・昼・夜の枠を選択してください');
-            return;
-          }
-          const catId = btn.getAttribute('data-cat-id') || '';
-          for (let i = 0; i < keys.length; i++) {
-            const parsed = parseSlotKey(keys[i]);
-            if (parsed) setSlotCategoryId(parsed.date, parsed.slot, catId);
-          }
-          saveSlotCategories();
-          batchSelected = {};
-          renderCalendar();
-          const label = catId ? '「' + getCategoryNameIfExists(catId) + '」' : '未設定';
-          showToast(keys.length + '枠を' + label + 'に設定しました');
-        });
-
-        // カレンダーグリッドクリック（通常：日別へ / 一括：枠選択）
-        calendarGridEl.addEventListener('click', function (ev) {
-          if (isBatchMode) {
-            const slotBtn = ev.target.closest('.batch-slot-btn');
-            if (!slotBtn) return;
-            const sk = slotBtn.getAttribute('data-slot-key');
-            if (!sk) return;
-            if (batchSelected[sk]) {
-              delete batchSelected[sk];
-            } else {
-              batchSelected[sk] = true;
-            }
-            renderCalendar();
-            return;
-          }
-
-          const cell = ev.target.closest('button.day-cell');
-          if (!cell) return;
-          const dateStr = cell.getAttribute('data-date');
-          if (dateStr) switchToDayView(dateStr);
-        });
-
-        // 一覧の ＋ ボタン
-        fabAddBtn.addEventListener('click', function () {
-          openDishModal({
-            mode: 'add',
-            date: getTodayKey(),
-            slot: guessSlotByHour(),
-            lockDateSlot: false
-          });
-        });
-
-        // 日別画面操作
-        document.getElementById('backToCalBtn').addEventListener('click', switchToCalendarView);
-        document.getElementById('dayPrevBtn').addEventListener('click', function () {
-          switchToDayView(addDays(selectedDate, -1));
-        });
-        document.getElementById('dayNextBtn').addEventListener('click', function () {
-          switchToDayView(addDays(selectedDate, 1));
-        });
-
-        dayMealCardsEl.addEventListener('click', function (ev) {
-          const btn = ev.target.closest('button');
-          if (!btn) return;
-          const action = btn.getAttribute('data-action');
-          if (action === 'add-dish') {
-            openDishModal({
-              mode: 'add',
-              date: selectedDate,
-              slot: btn.getAttribute('data-slot'),
-              lockDateSlot: true
-            });
-          } else if (action === 'edit-dish') {
-            openDishModal({
-              mode: 'edit',
-              dishId: btn.getAttribute('data-dish-id')
-            });
-          } else if (action === 'change-cat') {
-            openSlotCatModal(selectedDate, btn.getAttribute('data-slot'));
-          }
-        });
-
-        // 日別画面の左右スワイプ（左端の戻るジェスチャー領域は除外）
-        let touchStartX = 0;
-        let touchStartY = 0;
-        let touchStartTime = 0;
-        let touchActive = false;
-
-        dayViewEl.addEventListener('touchstart', function (ev) {
-          if (currentView !== 'day' || isAnySheetOpen()) {
-            touchActive = false;
-            return;
-          }
-          if (!ev.touches || ev.touches.length !== 1) {
-            touchActive = false;
-            return;
-          }
-          const x = ev.touches[0].clientX;
-          if (x < 28) {
-            touchActive = false;
-            return;
-          }
-          touchStartX = x;
-          touchStartY = ev.touches[0].clientY;
-          touchStartTime = Date.now();
-          touchActive = true;
-        }, { passive: true });
-
-        dayViewEl.addEventListener('touchend', function (ev) {
-          if (!touchActive || !ev.changedTouches || ev.changedTouches.length === 0) return;
-          touchActive = false;
-          const dx = ev.changedTouches[0].clientX - touchStartX;
-          const dy = ev.changedTouches[0].clientY - touchStartY;
-          const dt = Date.now() - touchStartTime;
-          if (dt < 600 && Math.abs(dx) >= 60 && Math.abs(dx) > Math.abs(dy) * 1.5) {
-            if (dx < 0) {
-              switchToDayView(addDays(selectedDate, 1));
-            } else {
-              switchToDayView(addDays(selectedDate, -1));
-            }
-          }
-        }, { passive: true });
-
-        // 献立モーダル操作
-        document.getElementById('dishCloseBtn').addEventListener('click', closeAllSheets);
-        dishSheetOverlay.addEventListener('click', function (ev) {
-          if (ev.target === dishSheetOverlay) closeAllSheets();
-        });
-
-        function syncSlotCategoryIfUntouched() {
-          const dVal = dishDateInput.value;
-          if (!isValidDateKey(dVal)) return;
-          initialSlotCategoryId = getSlotCategoryId(dVal, formSlot);
-          if (!categoryTouched) {
-            formCategoryId = initialSlotCategoryId;
-          }
-          renderDishCategoryPicker();
-        }
-
-        dishDateInput.addEventListener('change', syncSlotCategoryIfUntouched);
-
-        dishSlotPickerEl.addEventListener('click', function (ev) {
-          const btn = ev.target.closest('.slot-option-btn');
-          if (!btn) return;
-          formSlot = btn.getAttribute('data-slot');
-          renderDishSlotPicker();
-          syncSlotCategoryIfUntouched();
-        });
-
-        dishCategoryPickerEl.addEventListener('click', function (ev) {
-          const btn = ev.target.closest('.cat-option-btn');
-          if (!btn) return;
-          formCategoryId = btn.getAttribute('data-cat-id') || '';
-          categoryTouched = true;
-          renderDishCategoryPicker();
-        });
-
-        dishMenuInput.addEventListener('input', renderDishHistory);
-
-        dishHistoryListEl.addEventListener('click', function (ev) {
-          const delBtn = ev.target.closest('.history-chip-del');
-          if (delBtn) {
-            const key = delBtn.getAttribute('data-del-history-key');
-            if (key && removeHistoryByKey(key)) {
-              renderDishHistory();
-              showToast('履歴候補から削除しました');
-            }
-            return;
-          }
-
-          const pickBtn = ev.target.closest('.history-chip-main');
-          if (!pickBtn) return;
-          const key = pickBtn.getAttribute('data-history-key');
-          const found = historyItems.find(function (item) { return item.key === key; });
-          if (!found) return;
-          dishMenuInput.value = found.name;
-          if (found.lastCategoryId && hasCategoryId(found.lastCategoryId)) {
-            formCategoryId = found.lastCategoryId;
-            categoryTouched = true;
-            renderDishCategoryPicker();
-          }
-          renderDishHistory();
-        });
-
-        dishSaveBtn.addEventListener('click', saveDishFromModal);
-        dishDeleteBtn.addEventListener('click', deleteEditingDish);
-
-        // 単体区分モーダル操作
-        document.getElementById('slotCatCloseBtn').addEventListener('click', closeAllSheets);
-        slotCatSheetOverlay.addEventListener('click', function (ev) {
-          if (ev.target === slotCatSheetOverlay) closeAllSheets();
-        });
-        slotCatButtonsEl.addEventListener('click', function (ev) {
-          const btn = ev.target.closest('.cat-option-btn');
-          if (!btn) return;
-          const catId = btn.getAttribute('data-cat-id') || '';
-          setSlotCategoryId(activeSlotCatDate, activeSlotCatSlot, catId);
-          saveSlotCategories();
-          closeAllSheets();
-          renderDayView();
-          const label = catId ? '「' + getCategoryNameIfExists(catId) + '」' : '未設定';
-          showToast(SLOT_LABELS[activeSlotCatSlot] + 'の区分を' + label + 'にしました');
-        });
-
-        // 設定モーダル操作
-        document.getElementById('settingsCloseBtn').addEventListener('click', closeAllSheets);
-        settingsSheetOverlay.addEventListener('click', function (ev) {
-          if (ev.target === settingsSheetOverlay) closeAllSheets();
-        });
-
-        settingsHistoryListEl.addEventListener('click', function (ev) {
-          const delBtn = ev.target.closest('.mini-del-btn');
-          if (!delBtn) return;
-          const key = delBtn.getAttribute('data-del-history-key');
-          if (key && removeHistoryByKey(key)) {
-            renderSettingsContent();
-            showToast('履歴候補から削除しました');
-          }
-        });
-
-        document.getElementById('exportJsonBtn').addEventListener('click', exportBackupJSON);
-        document.getElementById('importJsonBtn').addEventListener('click', function () {
-          importJsonInput.click();
-        });
-        importJsonInput.addEventListener('change', function (ev) {
-          const file = ev.target.files && ev.target.files[0];
-          if (file) importBackupJSON(file);
-        });
-      }
-
-      // 初期化
-      function init() {
-        const now = new Date();
-        viewYear = now.getFullYear();
-        viewMonth = now.getMonth();
-        selectedDate = getTodayKey();
-        loadData();
-        bindEvents();
-        updateFabAndBatchBar();
-        renderCalendar();
-      }
-
-      init();
-    })();
-  </script>
-</body>
-</html>
+        categoryTouched = false
+     
